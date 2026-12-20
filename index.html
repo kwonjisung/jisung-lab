@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kwon Ji Sung</title>
+<meta name="claude:search" content="A personal developer link hub for Kwon Ji Sung. A dark teal hero with a live node network and drifting words like AI, developer and deploy, followed by a short numbered list of web apps 001 to 009 that open their Netlify sites. Portfolio, link-in-bio, project index.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#071a1d;--bg2:#0b2428;--ink:#e8f6f3;--dim:#7fa3a1;--line:#16393d;--teal:#32e6d1;--coral:#ff7a59}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Pretendard,"Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;min-height:88vh;min-height:88svh;display:grid;align-items:end;overflow:hidden;background:radial-gradient(120% 80% at 70% 20%,#0f3a3c 0%,var(--bg) 60%)}
+#net{position:absolute;inset:0;width:100%;height:100%;display:block}
+.words{position:absolute;inset:0;pointer-events:none}
+.words span{position:absolute;font:300 clamp(12px,1.4vw,15px)/1 "Inter Tight",sans-serif;letter-spacing:.02em;color:var(--dim);opacity:.55;white-space:nowrap;animation:float 14s ease-in-out infinite alternate}
+.words span.hi{color:var(--teal);opacity:.9}
+@keyframes float{to{transform:translate(var(--dx),var(--dy))}}
+.id{position:relative;z-index:1;padding:0 clamp(18px,5vw,64px) clamp(40px,7vh,80px);max-width:1240px;width:100%;margin:0 auto}
+.id h1{margin:0;font:800 clamp(34px,5.4vw,64px)/1 "Inter Tight",sans-serif;letter-spacing:-.035em}
+.id h1 em{font-style:normal;color:var(--teal)}
+.role{margin:22px 0 0;font:500 clamp(17px,2vw,22px)/1.3 "Inter Tight",sans-serif;color:var(--dim);display:flex;gap:.5em;flex-wrap:wrap;align-items:baseline}
+.role b{color:var(--ink);font-weight:500;display:inline-block;min-width:7ch;border-bottom:2px solid var(--coral);transition:opacity .3s}
+</style>
+<header class="hero">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="words" id="words" aria-hidden="true"></div>
+  <div class="id">
+    <h1>Kwon Ji Sung<em>.</em></h1>
+    <p class="role">AI와 함께 만드는 <b id="rot">Developer</b></p>
+  </div>
+</header>
+
+<style>
+.apps{max-width:1240px;margin:0 auto;padding:clamp(48px,8vw,96px) clamp(18px,5vw,64px) 40px}
+.apps h2{margin:0 0 28px;font:500 15px/1 "Inter Tight",sans-serif;color:var(--dim);display:flex;justify-content:space-between}
+.apps h2 span:last-child{color:var(--teal)}
+ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+li a,li .off{display:grid;grid-template-columns:4.2em minmax(0,1fr) auto 1.6em;align-items:center;gap:16px;padding:22px 4px;border-bottom:1px solid var(--line);transition:background .25s,padding .25s}
+.no{font:300 15px/1 "Inter Tight",sans-serif;color:var(--dim);font-variant-numeric:tabular-nums}
+.nm{font-size:clamp(20px,2.6vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.2}
+.nm small{display:block;font-size:14px;font-weight:400;color:var(--dim);letter-spacing:0;margin-top:4px}
+.url{font:300 14px/1 "Inter Tight",sans-serif;color:var(--dim)}
+.ar{font:300 22px/1 "Inter Tight",sans-serif;color:var(--dim);transition:transform .25s,color .25s}
+li a:hover,li a:focus-visible{background:linear-gradient(90deg,#0f3236,transparent);padding-left:14px}
+li a:hover .no,li a:hover .ar{color:var(--teal)}
+li a:hover .ar{transform:translateX(6px)}
+li .off{opacity:.38}
+@media(max-width:640px){li a,li .off{grid-template-columns:3em minmax(0,1fr) 1.2em;gap:12px;padding:18px 2px}.url{display:none}}
+</style>
+<main class="apps">
+  <h2><span>Works</span><span id="cnt"></span></h2>
+  <ol id="list"></ol>
+</main>
+
+<style>
+footer{max-width:1240px;margin:0 auto;padding:48px clamp(18px,5vw,64px) 56px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font:300 14px/1.4 "Inter Tight",sans-serif;color:var(--dim)}
+footer a:hover{color:var(--teal)}
+</style>
+<footer>
+  <span>© 2026 Kwon Ji Sung</span>
+  <a href="https://github.com/kwonjisung">github.com/kwonjisung ↗</a>
+</footer>
+
+<script>
+{
+/* ── 앱 목록: 여기만 고치면 됩니다 (url 비우면 '준비 중') ── */
+const APPS=[
+  {no:'001',name:'스터디룸',desc:'영어·일본어 데일리 학습',url:'https://jsstudyroom.netlify.app'},
+  {no:'002',name:'Adagio',desc:'무드별 클래식 감상',url:'https://jsadagio.netlify.app'},
+  {no:'003',name:'미니 RC 그랑프리',desc:'RC카 트랙 레이싱',url:'https://rcgrandprix.netlify.app'},
+  {no:'004',name:'변신 로봇 볼트',desc:'로봇 게임',url:'https://robotbolt.netlify.app'},
+  {no:'005',name:'장바구니',desc:'장보기·할 일 메모',url:'https://jstodoshop.netlify.app'},
+  {no:'006',name:'생각가지',desc:'마인드맵',url:'https://mindmapk.netlify.app'},
+  {no:'007',name:'꾸러기 수첩',desc:'배송·조립 업무 도구',url:'https://kkuroginot.netlify.app'},
+  {no:'008',name:'성경읽기',desc:'읽기·검색·통독 계획',url:'https://wordroom26.netlify.app'},
+  {no:'009',name:'가족수첩',desc:'',url:'https://family-notebook-kwon.netlify.app'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const host=u=>u.replace(/^https?:\/\//,'').replace(/\/$/,'');
+document.getElementById('list').innerHTML=APPS.map(a=>{
+  const inner=`<span class="no">${esc(a.no)}</span><span class="nm">${esc(a.name)}${a.desc?`<small>${esc(a.desc)}</small>`:''}</span><span class="url">${a.url?esc(host(a.url)):'—'}</span><span class="ar">${a.url?'→':''}</span>`;
+  return `<li>${a.url?`<a href="${esc(a.url)}" target="_blank" rel="noopener">${inner}</a>`:`<div class="off">${inner}</div>`}</li>`;
+}).join('');
+document.getElementById('cnt').textContent=`${APPS.filter(a=>a.url).length} live`;
+
+/* ── 떠다니는 단어 ── */
+const W=['AI','Developer','Prompt','Deploy','Agent','Builder','Interface','Iterate','Netlify','GitHub','Claude','Ship it','Data flow','Prototype','Automation','Version','Design','Code'];
+const spots=[[8,12],[30,8],[62,10],[84,16],[14,30],[50,24],[76,32],[92,40],[6,48],[40,40],[66,48],[88,58],[22,58],[54,62],[74,70],[34,18],[58,36],[18,72]];
+document.getElementById('words').innerHTML=W.map((w,i)=>{const [x,y]=spots[i%spots.length];return `<span class="${i%5===0?'hi':''}" style="left:${x}%;top:${y}%;--dx:${(i%3-1)*18}px;--dy:${(i%2?-1:1)*14}px;animation-delay:-${i*1.3}s">${esc(w)}</span>`}).join('');
+
+/* ── 역할 회전 ── */
+const ROLES=['Developer','AI Builder','Maker','Prompt Engineer','Creator'];
+const rot=document.getElementById('rot');let ri=0;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still)setInterval(()=>{rot.style.opacity=0;setTimeout(()=>{ri=(ri+1)%ROLES.length;rot.textContent=ROLES[ri];rot.style.opacity=1},300)},2400);
+
+/* ── 노드 네트워크 ── */
+const cv=document.getElementById('net'),cx=cv.getContext('2d');
+let w=0,h=0,dpr=1,nodes=[],mouse={x:-999,y:-999};
+const size=()=>{dpr=Math.min(devicePixelRatio||1,2);w=cv.clientWidth;h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+  const n=Math.round(Math.min(90,w*h/14000));
+  nodes=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()<.12?2.6:1.3}));};
+const draw=()=>{cx.clearRect(0,0,w,h);const L=130;
+  for(const p of nodes){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;}
+  for(let i=0;i<nodes.length;i++){const a=nodes[i];
+    for(let j=i+1;j<nodes.length;j++){const b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<L){cx.strokeStyle=`rgba(50,230,209,${(1-d/L)*.22})`;cx.lineWidth=1;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(b.x,b.y);cx.stroke();}}
+    const md=Math.hypot(a.x-mouse.x,a.y-mouse.y);
+    if(md<180){cx.strokeStyle=`rgba(255,122,89,${(1-md/180)*.5})`;cx.beginPath();cx.moveTo(a.x,a.y);cx.lineTo(mouse.x,mouse.y);cx.stroke();}
+    cx.fillStyle=a.r>2?'#32e6d1':'rgba(232,246,243,.55)';cx.beginPath();cx.arc(a.x,a.y,a.r,0,7);cx.fill();}
+  if(!still)requestAnimationFrame(draw);};
+const ro=new ResizeObserver(()=>{size();if(still)draw();});ro.observe(cv);
+cv.parentElement.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top;});
+cv.parentElement.addEventListener('pointerleave',()=>{mouse.x=mouse.y=-999;});
+size();draw();
+}
+</script>
+</body>
+</html>
